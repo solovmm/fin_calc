@@ -1,13 +1,13 @@
 {
   "fx_daily": {
-    "updated_at": "2026-12-01T20:54:25Z",
-    "rows": 9832,
-    "end": "2026-12-01"
+    "updated_at": "2026-12-02T12:18:23Z",
+    "rows": 9833,
+    "end": "2026-12-02"
   },
-  "updated_at": "2026-12-01T20:54:25Z",
+  "updated_at": "2026-12-02T12:18:26Z",
   "macro_monthly": {
-    "updated_at": "2026-11-20T13:17:51Z",
-    "rows": 430,
-    "end_month": "2026-10"
+    "updated_at": "2026-12-02T12:18:26Z",
+    "rows": 431,
+    "end_month": "2026-11"
   }
 }
