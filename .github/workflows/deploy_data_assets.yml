@@ -15,15 +15,15 @@ on:
       - "data/macro_monthly.json"
       - "data/fx_daily.json"
       - "data/inflation_ru_full_1991_2024.json"
-      - "scripts/deploy_data_assets.py"
-      - "scripts/deploy_timeweb_ftp.py"
+      - "scripts/publish_https.py"
+      - "scripts/verify_data.py"
       - "scripts/health_check.py"
       - ".github/workflows/deploy_data_assets.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read
+  id-token: write
 
 concurrency:
   group: deploy-data-assets
@@ -32,7 +32,7 @@ concurrency:
 jobs:
   deploy:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,17 +44,11 @@ jobs:
         with:
           python-version: "3.11"
 
-
-      - name: Deploy runtime data JSON to Timeweb
-        env:
-          TIMEWEB_FTP_USER: ${{ secrets.TIMEWEB_FTP_USER }}
-          TIMEWEB_FTP_PASSWORD: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
-        run: python scripts/deploy_timeweb_ftp.py --user "$TIMEWEB_FTP_USER" --remote-root /fincalc --mode data --no-bump-version
-
-      - name: Verify production health
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/health_check.py --skip-actions --skip-parity --prod-base https://notboringeconomy.ru/fincalc
+      - name: Sync Timeweb via HTTPS
+        run: python scripts/publish_https.py
 
       - name: Compare all published JSON files with the checkout
         run: python scripts/verify_data.py
+
+      - name: Verify production health
+        run: python scripts/health_check.py --skip-actions --skip-parity --prod-base https://notboringeconomy.ru/fincalc
