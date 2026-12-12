@@ -1,6 +1,9 @@
 name: Health check
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/health_check.yml', 'scripts/health_check.py', 'data/rosstat_ipc_mes.xlsx']
   schedule:
     - cron: "30 6 * * *" # daily 06:30 UTC
   workflow_dispatch:
