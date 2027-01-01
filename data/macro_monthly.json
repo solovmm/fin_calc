@@ -1,8 +1,8 @@
 {
   "meta": {
     "source": "data_dincalc.xlsx",
-    "generated_at": "2026-12-24T11:51:03Z",
-    "rows": 431
+    "generated_at": "2027-01-01T21:11:56Z",
+    "rows": 432
   },
   "series": [
     {
@@ -11641,6 +11641,33 @@
       "rate_try_end": 1.62492,
       "rate_inr": 0.8756096999999999,
       "rate_inr_end": 0.885478
+    },
+    {
+      "date": "2026-12-01",
+      "month": "2026-12",
+      "key_rate": 14.0,
+      "key_rate_end": 14.0,
+      "cpi_mom": null,
+      "cpi_yoy": null,
+      "cpi_ytd": null,
+      "rate_usd": 82.89458387096776,
+      "rate_usd_end": 83.0028,
+      "rate_eur": 89.33867096774198,
+      "rate_eur_end": 88.4976,
+      "rate_cny": 12.362009677419355,
+      "rate_cny_end": 12.4264,
+      "rate_gbp": 106.74701612903226,
+      "rate_gbp_end": 106.0361,
+      "rate_chf": 96.39538064516127,
+      "rate_chf_end": 95.6584,
+      "rate_thb": 2.4374570967741933,
+      "rate_thb_end": 2.4437,
+      "rate_idr": 0.004498258064516128,
+      "rate_idr_end": 0.004445,
+      "rate_try": 1.620670645161291,
+      "rate_try_end": 1.60766,
+      "rate_inr": 0.8943231935483871,
+      "rate_inr_end": 0.886312
     }
   ]
 }
